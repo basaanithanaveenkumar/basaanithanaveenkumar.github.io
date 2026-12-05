@@ -1,7 +1,6 @@
-/** Page wiring: footer year, training tabs and the hero animation. */
+/** Page wiring: footer year and the hero animation. */
 (() => {
   document.getElementById("y").textContent = new Date().getFullYear();
-  new StageTabs(document.querySelector(".stage-tabs"), document.querySelectorAll(".phase-card")).mount();
 
   const canvas = document.getElementById("flow");
   const pause = document.getElementById("pause");

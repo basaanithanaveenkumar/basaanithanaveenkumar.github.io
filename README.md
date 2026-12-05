@@ -34,9 +34,11 @@ Then visit `http://localhost:8080`.
 
 ## Files
 
+When CSS or JS changes, bump the `?v=` number on the asset links in `index.html`.
+
 - `index.html` — main page
 - `assets/styles.css` — layout and theme
-- `assets/js/` — hero flow animation and training-phase tabs
+- `assets/js/` — hero flow animation
 - `tests/` — run with `node --test`
 
 ```mermaid
@@ -44,5 +46,4 @@ flowchart LR
   C[flow-config.js] --> F[FlowField]
   F --> R[FlowRenderer]
   M[main.js] --> R
-  M --> T[StageTabs]
 ```

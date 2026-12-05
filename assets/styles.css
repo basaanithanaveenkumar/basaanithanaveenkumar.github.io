@@ -45,9 +45,9 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap
 /* Hero: drifting colour washes behind a flowing particle field */
 .hero { position: relative; isolation: isolate; overflow: clip; min-height: clamp(720px, calc(100svh - 66px), 1000px); display: flex; flex-direction: column; align-items: center; background: linear-gradient(156deg, #fffafa 10%, #fff 55%, #fff1f2); }
 .hero::before { content: ""; position: absolute; z-index: -2; inset: -15% -10% -3%; background:
-  radial-gradient(ellipse 36% 40% at 24% 28%, #ffc2c99c, transparent 100%),
-  radial-gradient(ellipse 32% 40% at 78% 22%, #ff9aa65c, transparent 100%),
-  radial-gradient(ellipse 30% 28% at 55% 72%, #ffdcd0a8, transparent); }
+  radial-gradient(ellipse 36% 40% at 24% 28%, #ff9aa6b3, transparent 100%),
+  radial-gradient(ellipse 32% 40% at 78% 22%, #ff6b7d80, transparent 100%),
+  radial-gradient(ellipse 30% 28% at 55% 72%, #ffc4a8b3, transparent); }
 .hero canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
 .hero-copy { width: min(100% - 36px, 1100px); padding-top: clamp(40px, 8svh, 100px); text-align: center; }
 .hero h1 { margin: 0; font: 800 clamp(48px, 10vw, 156px)/.98 var(--display); letter-spacing: -.04em; }
@@ -119,7 +119,7 @@ section > h3 { margin: 3rem 0 1rem; scroll-margin-top: 80px; }
 @media (min-width: 640px) { .skill-block { grid-template-columns: 190px 1fr; } }
 .skill-block h3 { margin: 0; font-size: .95rem; }
 .skill-block p { margin: 0; }
-.award-grid, .edu-grid, .chart-grid, .phase-grid, .bento { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.award-grid, .edu-grid, .phase-grid, .bento { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .award { padding-top: .9rem; border-top: 2px solid var(--red-deep); color: var(--text-2); font-size: .95rem; }
 .award strong { display: block; margin-bottom: .25rem; }
 .edu-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
@@ -141,21 +141,11 @@ figcaption, .caption { margin-top: .6rem; color: var(--text-2); font-size: .85re
 .project .project-links { margin-top: .75rem; }
 
 /* Training phases */
-.phase-card { padding-top: .9rem; border-top: 2px solid var(--red-deep); color: var(--text); font-size: .95rem; text-decoration: none; }
-.phase-card:hover { border-top-color: var(--red); color: var(--text); }
-.phase-card h3 { margin: .25rem 0; }
-.phase-num { color: var(--red); font-weight: 700; }
-.stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
-.stage-tabs button { padding: 9px 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--text); font: 500 14px var(--font); cursor: pointer; }
-.stage-tabs button:hover { border-color: var(--red); }
-.stage-tabs button[aria-selected="true"] { background: var(--red-deep); border-color: var(--red-deep); color: #fff; }
-.stage-tabs[hidden], .stage-panel[hidden] { display: none; }
-.stage-panel h4, .chart h4 { margin: 1.25rem 0 .5rem; color: var(--head); font-size: .9rem; font-weight: 500; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
-.chips li { padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; color: var(--text-2); font: 12px var(--mono); }
-.chart { margin: 0; }
-.bar-row { display: grid; grid-template-columns: 3rem 1fr 3.5rem; align-items: center; gap: .6rem; margin-top: .6rem; font-size: .85rem; }
-.bar i { display: block; height: 14px; background: var(--red); border-radius: 0 4px 4px 0; }
+.phase-card { padding-top: 1rem; border-top: 3px solid var(--red); }
+.phase-card h3 { margin: .35rem 0; }
+.phase-card p { margin: 0; font-size: .97rem; }
+.phase-num { color: var(--red); font: 600 13px var(--mono); }
+.pub-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .4rem; font-weight: 600; font-size: .9rem; }
 
 footer.site-footer { padding: 2.5rem 1.5rem 3rem; border-top: 1px solid var(--rule); color: var(--text-2); font-size: .85rem; text-align: center; }
 

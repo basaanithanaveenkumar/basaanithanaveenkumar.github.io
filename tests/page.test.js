@@ -14,11 +14,11 @@ test("ids are unique and in-page links resolve", () => {
 });
 
 test("local assets exist", () => {
-  for (const [, file] of html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)) {
+  for (const [, file] of html.matchAll(/(?:src|href)="(assets\/[^"?]+)(?:\?[^"]*)?"/g)) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
   }
 });
 
-test("every training tab has a panel", () => {
-  for (const stage of ["pre", "mid", "post"]) assert.ok(ids.includes(`panel-${stage}`));
+test("asset links are versioned against stale caches", () => {
+  for (const [link] of html.matchAll(/(?:src|href)="assets\/[^"]+"/g)) assert.match(link, /\?v=\d+"$/);
 });
