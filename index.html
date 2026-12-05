@@ -120,7 +120,7 @@
           </ul>
           <h3 class="job-group">World Model &amp; Planning</h3>
           <ul>
-            <li><strong>Sparse BEV World Action Model:</strong> Owned the full data-to-policy pipeline for a Sparse BEV world action model across 35M multi-camera scenes, leading a team of 4 across policy training 3-stage recipes (Pre, Mid, Post training); implemented BEV latent world-model training as auxiliary representation learning aligned to future frames — 56% improved open-loop metrics (ADE, miss rate, FDE) and ~34% fewer closed-loop collisions.</li>
+            <li><strong>Sparse BEV World Action Model:</strong> Owned the full data-to-policy pipeline for a Sparse BEV world action model across large-scale multi-camera scenes, leading a team of 4 across policy training 3-stage recipes (Pre, Mid, Post training); implemented BEV latent world-model training as auxiliary representation learning aligned to future frames — 56% improved open-loop metrics (ADE, miss rate, FDE) and ~34% fewer closed-loop collisions.</li>
             <li><strong>World Model-Guided RL Planning:</strong> Used a Sparse BEV world model to score candidate trajectories, producing reward signals for closed-loop RL fine-tuning of the planning policy — 63% reduction in closed-loop collision rate, directly improving safety margins; +7.1 PDMS over the imitation baseline.</li>
             <li><strong>BEV Spatial Importance:</strong> Built an adaptive BEV spatial selector, replacing computationally heavy dense BEV feature maps with navigation-conditioned query tokens; it uses high-level navigation intent to dynamically direct model attention strictly to relevant scene elements — 2.5x inference speedup.</li>
             <li><strong>Multi-Frame Temporal Fusion:</strong> Fused BEV features across multiple frames to strengthen scene-level context for both detection and segmentation heads — 27% mAP gain on multi-task 3D detection, 25% mIoU gain on BEV segmentation.</li>
@@ -135,9 +135,9 @@
           <h3 class="job-group">3D Perception &amp; Auto-Labeling</h3>
           <ul>
             <li><strong>3D Obstacle Perception:</strong> Refined architecture, augmentation and training recipe for multi-modal 3D obstacle detection — 24% mAP improvement.</li>
-            <li><strong>Auto-Labeling Pipeline:</strong> Engineered an ensembled-supervision labelling pipeline for 3D obstacle detection achieving 72% mAP parity with human annotators; cut annotation cost by €1.2M (97%), feeding a data flywheel after verification.</li>
+            <li><strong>Auto-Labeling Pipeline:</strong> Engineered an ensembled-supervision labelling pipeline for 3D obstacle detection achieving 72% mAP parity with human annotators; cut annotation cost by 97%, feeding a data flywheel after verification.</li>
             <li><strong>3D-GS View Synthesis:</strong> Built a synthetic data generation pipeline using 3D Gaussian Splatting to reconstruct driving scenes and render photorealistic novel views across target vehicle variants — 45% mAP gain on new hardware without a single real-world collection run.</li>
-            <li><strong>Intelligent Model Selector:</strong> Engineered inference routing to dynamically select the optimal model variant per scenario, cutting €280K in compute costs.</li>
+            <li><strong>Intelligent Model Selector:</strong> Engineered inference routing to dynamically select the optimal model variant per scenario, cutting compute costs.</li>
           </ul>
         </article>
 
@@ -152,13 +152,13 @@
           <h3 class="job-group">Foundation Models &amp; End-to-End Planning</h3>
           <ul>
             <li><strong>VLAM:</strong> Pre-trained a VLA from scratch on a multi-modal, multi-embodiment vehicle corpus (camera, LiDAR, radar, language trajectories) for long-horizon embodied action reasoning. Used a 3-stage recipe: multi-modal perception and language grounding, then a behavior-cloned base policy with depth × width and MoE scaling sweeps to find the capacity–latency Pareto point, then instruct-tuning with a custom loss function — drove 57% improvement in VLA planning metrics.</li>
-            <li><strong>End-to-End Driving Model (AV2.5):</strong> Architected an end-to-end driving policy fusing self-supervised learning with an imitation policy over a 4D semantic occupancy network (pretraining) — 48% relative improvement in vehicle-in-the-loop planning metrics; applied NAS for 50% model compression at &lt;4% accuracy loss, and a custom loss on the prior AV2.0 model delivered a 67% relative planning-metric boost.</li>
+            <li><strong>End-to-End Driving Model (AV2.5):</strong> Architected an end-to-end driving policy fusing self-supervised learning with an imitation policy over a 4D semantic occupancy network (pretraining) — 48% relative improvement in vehicle-in-the-loop planning metrics; applied NAS for significant model compression with minimal accuracy loss, and a custom loss on the prior AV2.0 model delivered a 67% relative planning-metric boost.</li>
             <li><strong>Trajectory Prediction:</strong> Built a VRU trajectory predictor fusing perceptual features with HD map via attention — 18% improvement in prediction metrics.</li>
-            <li><strong>Proximity-Based Safety Prediction Metric:</strong> Co-developed a safety-aware trajectory evaluation metric — extending Brier-minFDE with distance- and relevance-weighted heuristics — to better capture near-field, safety-critical planning risk that standard metrics understate; published at SAE 2026.</li>
+            <li><strong>Proximity-Based Safety Prediction Metric:</strong> Co-developed a safety-aware trajectory evaluation metric — extending Brier-minFDE with distance- and relevance-weighted heuristics — to better capture near-field, safety-critical planning risk that standard metrics understate.</li>
           </ul>
           <h3 class="job-group">Recognition &amp; Cross-Functional Impact</h3>
           <ul>
-            <li>Drove cross-functional process innovation that reduced $240K in compute cost. Collaborated across teams to deploy generative models (transformers, flow-matching) for CV and NLP applications; delivered executive tech-trend briefings that informed proactive technology adoption.</li>
+            <li>Drove cross-functional process innovation that reduced compute cost. Collaborated across teams to deploy generative models (transformers, flow-matching) for CV and NLP applications; delivered executive tech-trend briefings that informed proactive technology adoption.</li>
           </ul>
           <h3 class="job-group">3D Perception &amp; Deployment — models running in production on CLA</h3>
           <ul>
@@ -167,7 +167,7 @@
             <li><strong>Inference Optimization:</strong> Optimized models for real-time edge inference on NVIDIA Drive Orin using latency-aware in-training pruning, QAT and TensorRT compilation — 2.78x speedup meeting hard on-vehicle latency constraints; deployed to production on the Mercedes-Benz CLA platform.</li>
             <li><strong>Cross-Vehicle Unification:</strong> Trained a single unified model generalizing across multiple vehicle variants rather than per-variant models.</li>
             <li><strong>Sensor-Dropout Robustness:</strong> Trained with randomized sensor dropout to harden perception against single-point failures, improving mAP by 17%.</li>
-            <li><strong>Large-Scale Training:</strong> Trained and optimized DNNs on a petabyte-scale, 15M multi-camera scene dataset across 512+ A100 GPUs using data parallelism with gradient sharding, mixed precision (FP16), quantization-aware training (QAT), latency-aware pruning and weight-sharing to maximize hardware efficiency.</li>
+            <li><strong>Large-Scale Training:</strong> Trained and optimized DNNs on large-scale multi-camera datasets across multi-GPU clusters using data parallelism with gradient sharding, mixed precision (FP16), quantization-aware training (QAT), latency-aware pruning and weight-sharing to maximize hardware efficiency.</li>
           </ul>
         </article>
 
@@ -181,7 +181,7 @@
           </div>
           <h3 class="job-group">Multimodal Model Development</h3>
           <ul>
-            <li><strong>Reusable Models:</strong> Shipped 12+ production-grade cross-modal CV models as a shared library — 40% faster dev cycles at &gt;92% accuracy; built an uncertainty-aware active-learning auto-annotation framework achieving 90% reduction in manual labeling.</li>
+            <li><strong>Reusable Models:</strong> Shipped 12+ production-grade cross-modal CV models as a shared library — 40% faster dev cycles at &gt;92% accuracy; built an uncertainty-aware active-learning auto-annotation framework that sharply reduced manual labeling.</li>
           </ul>
           <h3 class="job-group">Mentorship &amp; Applied Research</h3>
           <ul>
