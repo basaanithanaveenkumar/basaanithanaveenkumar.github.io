@@ -4,9 +4,9 @@ const FLOW_CONFIG = Object.freeze({
   speed: 0.16,          // share of the path covered per second
   spread: 0.17,         // vertical scatter at the source, as a share of height
   startHeight: 0.79,    // centre of the source cloud, as a share of height
-  endHeight: 0.75,      // centre of the target curve
+  endHeight: 0.75,      // centre of the target band
   colors: Object.freeze(["#e60023", "#ff2d55", "#ff6a00", "#a3001a"]), // dot colours
-  waveHeight: 0.095,    // size of the S-shaped target manifold
+  targetSpread: 0.17,   // height of the target band, as a share of height
 });
 
 if (typeof module !== "undefined") module.exports = FLOW_CONFIG;

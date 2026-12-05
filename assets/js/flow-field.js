@@ -1,6 +1,6 @@
 /**
- * Particles that travel from a loose source cloud (left) onto a structured
- * curve (right). Works in unit coordinates and never touches the DOM.
+ * Particles that travel from a loose source cloud (left) onto a narrower
+ * band (right). Works in unit coordinates and never touches the DOM.
  */
 class FlowField {
   /**
@@ -13,7 +13,7 @@ class FlowField {
       progress: random(),
       angle: 2 * Math.PI * random(),
       radius: Math.sqrt(random()), // square root spreads dots evenly over the disc
-      lane: random(),              // fixed place along the target curve
+      lane: random(),              // fixed place within the target band
     }));
   }
 
@@ -26,14 +26,14 @@ class FlowField {
 
   /** Position of a particle at `progress`, as {x, y} shares of width and height. */
   position(particle, progress = particle.progress) {
-    const { spread, startHeight, endHeight, waveHeight } = this.config;
+    const { spread, startHeight, endHeight, targetSpread } = this.config;
     const source = {
       x: 0.12 + 0.07 * particle.radius * Math.cos(particle.angle),
       y: startHeight + spread * particle.radius * Math.sin(particle.angle),
     };
     const target = {
       x: 0.78 + 0.14 * particle.lane,
-      y: endHeight + waveHeight * Math.sin(particle.lane * 2 * Math.PI),
+      y: endHeight + targetSpread * (particle.lane - 0.5),
     };
     const eased = progress * progress * (3 - 2 * progress); // slow start and finish
     return {
