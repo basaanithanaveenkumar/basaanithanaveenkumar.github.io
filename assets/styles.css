@@ -525,6 +525,10 @@ section {
   line-height: 1.65;
 }
 
+.project .project-links {
+  margin-top: 0.75rem;
+}
+
 /* Lists publications */
 .list-plain {
   list-style: none;
