@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/styles.css?v=7" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,14 +58,12 @@
       <p class="paper-title"><strong>Embodied AI</strong> and <strong>Autonomous Driving</strong> Foundation Models</p>
       <p class="tagline">Senior Lead Engineer architecting multi-modality systems—from sparse BEV E2E stacks to VLA models—where accuracy and latency meet on the Pareto frontier.</p>
       <nav class="resources" aria-label="Contact and profiles">
-        <a class="primary" href="https://github.com/basaanithanaveenkumar" rel="noopener noreferrer" target="_blank"><span>GitHub<small>Source code</small></span></a>
+        <a class="primary" href="tel:+919704041804"><span>Mobile<small>+91-9704041804</small></span></a>
         <a class="" href="https://x.com/BasaNaveenKumar" rel="noopener noreferrer" target="_blank"><span>X<small>@BasaNaveenKumar</small></span></a>
         <a class="" href="https://www.linkedin.com/in/basaanithanaveenkumar/" rel="noopener noreferrer" target="_blank"><span>LinkedIn<small>Profile</small></span></a>
         <a class="" href="mailto:basaanithanaveenkumar@gmail.com"><span>Email<small>Write to me</small></span></a>
       </nav>
-      <p class="phone"><a href="tel:+919704041804">+91-9704041804</a></p>
     </div>
-    <p class="flow-labels" aria-hidden="true"><span>Vision · Language · Proprio → Source latent</span><span>Action latent</span></p>
     <div class="hero-footer">
       <a href="#family">Explore the work ↓</a>
       <button type="button" id="pause" aria-pressed="false">Pause</button>
@@ -116,64 +114,78 @@
             </div>
             <p class="job-meta">Oct 2025 — Present</p>
           </div>
+          <h3 class="job-group">Leadership</h3>
           <ul>
-            <li>Spearheaded development of a sparse BEV-based E2E autonomous driving stack—owning the full loop from data curation and policy training; led a team of 5 to deliver strong accuracy–latency trade-offs.</li>
-            <li>Delivered 200% inference speedup by implementing an adaptive BEV temporal–spatial selector that allocates compute only to semantically relevant temporal scene regions.</li>
-            <li>Boosted driving policy planning metrics by 57% and improved multi-task metrics (3D detection &amp; BEV segmentation) by 17% and 28% by training a self-supervised BEV future world model as a representation learning objective.</li>
-            <li>Owned and enhanced multi-modal 3D obstacle perception by 24% mAP through systematic architecture refinement and training methodology, improving detection accuracy across diverse autonomous driving scenarios.</li>
-            <li>Architected and developed a production-grade auto-labeling pipeline for 3D obstacle perception that reduced manual annotation costs by 97% while achieving 72% mAP in parity with human annotators.</li>
-            <li>Reduced compute cost by 52% by designing and developing an intelligent model selector.</li>
-            <li>Pioneered VLM-powered autonomous capabilities enabling natural-language, command-based contextual responses from historical observations—delivered through cross-functional collaboration.</li>
-            <li>Designed and developed a scalable embodied VLM scene-mining agent that indexes and retrieves safety-critical driving scenes, slashing manual curation by 95% and feeding continuous retraining.</li>
-            <li>Fused future behavioral cues to improve semantic understanding, resulting in a 37% improvement in tagging accuracy.</li>
-            <li>Implemented a plug-and-play model ingestion framework via factory-method patterns, slashing integration friction.</li>
-            <li>Effective executive-level briefings on tools developed and emerging tech trends—strategic recommendations and experimental roadmaps to senior leadership.</li>
+            <li>Led a cross-functional team of 4 (Perception &amp; Planning) to evaluate emerging VLA and world-model technologies for AD/robotics; delivered CXO-level strategic briefings that shaped the corporate roadmap.</li>
+          </ul>
+          <h3 class="job-group">World Model &amp; Planning</h3>
+          <ul>
+            <li><strong>Sparse BEV World Action Model:</strong> Owned the full data-to-policy pipeline for a Sparse BEV world action model across 35M multi-camera scenes, leading a team of 4 across policy training 3-stage recipes (Pre, Mid, Post training); implemented BEV latent world-model training as auxiliary representation learning aligned to future frames — 56% improved open-loop metrics (ADE, miss rate, FDE) and ~34% fewer closed-loop collisions.</li>
+            <li><strong>World Model-Guided RL Planning:</strong> Used a Sparse BEV world model to score candidate trajectories, producing reward signals for closed-loop RL fine-tuning of the planning policy — 63% reduction in closed-loop collision rate, directly improving safety margins; +7.1 PDMS over the imitation baseline.</li>
+            <li><strong>BEV Spatial Importance:</strong> Built an adaptive BEV spatial selector, replacing computationally heavy dense BEV feature maps with navigation-conditioned query tokens; it uses high-level navigation intent to dynamically direct model attention strictly to relevant scene elements — 2.5x inference speedup.</li>
+            <li><strong>Multi-Frame Temporal Fusion:</strong> Fused BEV features across multiple frames to strengthen scene-level context for both detection and segmentation heads — 27% mAP gain on multi-task 3D detection, 25% mIoU gain on BEV segmentation.</li>
+          </ul>
+          <h3 class="job-group">Vision-Language Scene Understanding</h3>
+          <ul>
+            <li><strong>VLAM Contextual Reasoning:</strong> Built VLAM-powered capabilities enabling natural-language command-based contextual responses grounded in historical observations, delivered through cross-functional collaboration with platform and planning teams.</li>
+            <li><strong>BEV-CLIP:</strong> Extended contrastive vision-language pretraining from image space to BEV latent space to address standard CLIP's failure on spatial reasoning — enables ego-centric object-relation queries and occlusion-aware scene retrieval for safety-critical mining.</li>
+            <li><strong>VLM Data Curation Agent:</strong> Auto-surfaces failure cases and safety-critical edge cases into retraining pipelines — 95% reduction in manual curation; fused behavioral cues into the retrieval signal (+37% tagging accuracy), with a caching layer that lifted throughput by 70%.</li>
+            <li><strong>Model Ingestion Framework:</strong> Engineered a plug-and-play Factory Method framework for model variant onboarding, cutting integration turnaround by 60%.</li>
+          </ul>
+          <h3 class="job-group">3D Perception &amp; Auto-Labeling</h3>
+          <ul>
+            <li><strong>3D Obstacle Perception:</strong> Refined architecture, augmentation and training recipe for multi-modal 3D obstacle detection — 24% mAP improvement.</li>
+            <li><strong>Auto-Labeling Pipeline:</strong> Engineered an ensembled-supervision labelling pipeline for 3D obstacle detection achieving 72% mAP parity with human annotators; cut annotation cost by €1.2M (97%), feeding a data flywheel after verification.</li>
+            <li><strong>3D-GS View Synthesis:</strong> Built a synthetic data generation pipeline using 3D Gaussian Splatting to reconstruct driving scenes and render photorealistic novel views across target vehicle variants — 45% mAP gain on new hardware without a single real-world collection run.</li>
+            <li><strong>Intelligent Model Selector:</strong> Engineered inference routing to dynamically select the optimal model variant per scenario, cutting €280K in compute costs.</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-header">
             <div>
-              <p class="job-title">Perception Engineer (Applied Scientist)</p>
+              <p class="job-title">Machine Learning Engineer — L3 Automated Driving</p>
               <p class="job-company">Mercedes-Benz R&amp;D India, Bangalore</p>
             </div>
-            <p class="job-meta">Jun 2023 — Oct 2025</p>
+            <p class="job-meta">Jun 2023 — Sep 2025</p>
           </div>
+          <h3 class="job-group">Foundation Models &amp; End-to-End Planning</h3>
           <ul>
-            <li>Contributed to the self-driving stack for next-generation Mercedes-Benz vehicles (running in CLA and new releases)—multi-camera dynamic object perception and trajectory prediction for Level 2++/3 and Level 4 autonomy.</li>
-            <li>Collaborating with SOC teams to integrate perception models into the self-driving vehicle model stack.</li>
-            <li>Boosted 2D and 3D multi-camera object detection accuracy (mAP) by 24% and 57% with critical gains in long-range 3D perception (120m–200m+), while accelerating inference speed by 340% to enhance real-time driving safety.</li>
-            <li>Designed and trained multi-modality foundation models (Vision-Language-Action) by fusing diverse sensor modalities (camera, LiDAR, radar, language) for autonomous driving—from the ground up—with models that reason about their actions.</li>
-            <li>Improved VLA planning metrics by 54% via custom loss functions and advanced instruction-tuning techniques.</li>
-            <li>Led systematic scaling experiments across model depth, width (Mixture-of-Experts), and identified optimal architectures balancing performance and efficiency for real-world deployment.</li>
-            <li>Architected and developed an end-to-end autonomous driving model (AV2.5 foundation model) by fusing self-supervised learning and imitation learning with a 4D semantic occupancy network—achieving 48% improvement in planning metrics.</li>
-            <li>Engineered 50% model compression with &lt;1% accuracy loss.</li>
-            <li>Architected a cross-modal trajectory prediction model that fused real-time perceptual features with HD map priors (lanes, crosswalks) using attention mechanisms, reducing Average Displacement Error (ADE) by 12%.</li>
-            <li>Created an innovative proximity-based ADAS metric for trajectory prediction and planning.</li>
-            <li>Expertise in trajectory estimation and 3D object detection architectures such as BEV-DET and BEVFormer.</li>
-            <li>Developed a custom loss function for E2E AD (AV 2.0), delivering a 27% boost in planning metrics.</li>
-            <li>Deep expertise in large-scale DNN optimization and robustness—training on petabyte datasets across distributed GPU clusters; Mixed Precision (MP), Quantization-Aware Training (QAT), pruning, and weight sharing for hardware efficiency; sensor dropout for resilience against camera degradation.</li>
-            <li>Bronze Star recipient recognized for cross-functional innovation and exceptional team collaboration.</li>
-            <li>Pioneered a process innovation that reduced compute costs by 70%.</li>
-            <li>Collaborated with cross-functional teams to develop and deploy advanced generative models (transformer and diffusion) for computer vision and NLP in safety-critical systems.</li>
-            <li>Conducted tech-trend research and executive briefings for stakeholders—proactive technology adoption and competitive positioning.</li>
+            <li><strong>VLAM:</strong> Pre-trained a VLA from scratch on a multi-modal, multi-embodiment vehicle corpus (camera, LiDAR, radar, language trajectories) for long-horizon embodied action reasoning. Used a 3-stage recipe: multi-modal perception and language grounding, then a behavior-cloned base policy with depth × width and MoE scaling sweeps to find the capacity–latency Pareto point, then instruct-tuning with a custom loss function — drove 57% improvement in VLA planning metrics.</li>
+            <li><strong>End-to-End Driving Model (AV2.5):</strong> Architected an end-to-end driving policy fusing self-supervised learning with an imitation policy over a 4D semantic occupancy network (pretraining) — 48% relative improvement in vehicle-in-the-loop planning metrics; applied NAS for 50% model compression at &lt;4% accuracy loss, and a custom loss on the prior AV2.0 model delivered a 67% relative planning-metric boost.</li>
+            <li><strong>Trajectory Prediction:</strong> Built a VRU trajectory predictor fusing perceptual features with HD map via attention — 18% improvement in prediction metrics.</li>
+            <li><strong>Proximity-Based Safety Prediction Metric:</strong> Co-developed a safety-aware trajectory evaluation metric — extending Brier-minFDE with distance- and relevance-weighted heuristics — to better capture near-field, safety-critical planning risk that standard metrics understate; published at SAE 2026.</li>
+          </ul>
+          <h3 class="job-group">Recognition &amp; Cross-Functional Impact</h3>
+          <ul>
+            <li>Drove cross-functional process innovation that reduced $240K in compute cost. Collaborated across teams to deploy generative models (transformers, flow-matching) for CV and NLP applications; delivered executive tech-trend briefings that informed proactive technology adoption.</li>
+          </ul>
+          <h3 class="job-group">3D Perception &amp; Deployment — models running in production on CLA</h3>
+          <ul>
+            <li><strong>Multi-Camera 3D Detection:</strong> Improved mAP by 57% with long-range gains (120–200m+), extending operating envelope at highway speeds (&gt;100 km/h).</li>
+            <li><strong>BEV Free-Space Detection:</strong> Improved free-space detection by 19% at 120–200m range, giving the planner a more reliable drivable-area boundary at distances where early lane-change and merge decisions are made — directly reducing downstream planning uncertainty at highway speeds.</li>
+            <li><strong>Inference Optimization:</strong> Optimized models for real-time edge inference on NVIDIA Drive Orin using latency-aware in-training pruning, QAT and TensorRT compilation — 2.78x speedup meeting hard on-vehicle latency constraints; deployed to production on the Mercedes-Benz CLA platform.</li>
+            <li><strong>Cross-Vehicle Unification:</strong> Trained a single unified model generalizing across multiple vehicle variants rather than per-variant models.</li>
+            <li><strong>Sensor-Dropout Robustness:</strong> Trained with randomized sensor dropout to harden perception against single-point failures, improving mAP by 17%.</li>
+            <li><strong>Large-Scale Training:</strong> Trained and optimized DNNs on a petabyte-scale, 15M multi-camera scene dataset across 512+ A100 GPUs using data parallelism with gradient sharding, mixed precision (FP16), quantization-aware training (QAT), latency-aware pruning and weight-sharing to maximize hardware efficiency.</li>
           </ul>
         </article>
 
         <article class="job">
           <div class="job-header">
             <div>
-              <p class="job-title">Research ML Developer</p>
+              <p class="job-title">Research ML Developer — Sensorium.ai</p>
               <p class="job-company">TCS Research &amp; Innovation Labs, Bangalore</p>
             </div>
             <p class="job-meta">Feb 2021 — Jun 2023</p>
           </div>
+          <h3 class="job-group">Multimodal Model Development</h3>
           <ul>
-            <li>Developed and trained 12+ production-grade reusable AI models (e.g. bleed-spot, canopy-scan, veg-encroach, forest-alert, snow-sense, spill-det, flood-detection, de-hazing)—cross-modal computer vision; reduced development cycles by 40% while maintaining &gt;92% accuracy.</li>
-            <li>Reduced 80% of manual labeling effort with an auto-annotation framework using uncertainty-aware active learning; accelerated data pipelines by 5×.</li>
-            <li>Developed SenSat and SenCV libraries—50% faster satellite/CV application development via self-supervised training and optimized pipelines.</li>
-            <li>Mentored 8 engineers on solutions (tree health, carbon sequestration, P&amp;C suite) using multi-sensor fusion (SAR, hyperspectral, DEM) and domain adaptation in ecological analytics.</li>
-            <li>Scaled geospatial AI: 7× faster processing (tiling), 2.7× data fetch with NASA/ESA/Maxar interoperability; model engine &amp; analytics with caching—4× processing capability.</li>
+            <li><strong>Reusable Models:</strong> Shipped 12+ production-grade cross-modal CV models as a shared library — 40% faster dev cycles at &gt;92% accuracy; built an uncertainty-aware active-learning auto-annotation framework achieving 90% reduction in manual labeling.</li>
+          </ul>
+          <h3 class="job-group">Mentorship &amp; Applied Research</h3>
+          <ul>
+            <li>Mentored 8 engineers on multi-sensor fusion (SAR / hyper-spectral / DEM) and domain adaptation across tree health, carbon sequestration and P&amp;C analytics — building bench depth beyond immediate project scope.</li>
           </ul>
         </article>
 
@@ -385,9 +397,9 @@
   <footer class="site-footer">
     <p>© <span id="y"></span> Naveenkumar B A · <a href="https://x.com/BasaNaveenKumar" rel="noopener noreferrer" target="_blank">X</a> · <a href="https://github.com/basaanithanaveenkumar" rel="noopener noreferrer" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/basaanithanaveenkumar/" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
   </footer>
-  <script src="assets/js/flow-config.js?v=5"></script>
-  <script src="assets/js/flow-field.js?v=5"></script>
-  <script src="assets/js/flow-renderer.js?v=5"></script>
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/flow-config.js?v=7"></script>
+  <script src="assets/js/flow-field.js?v=7"></script>
+  <script src="assets/js/flow-renderer.js?v=7"></script>
+  <script src="assets/js/main.js?v=7"></script>
 </body>
 </html>

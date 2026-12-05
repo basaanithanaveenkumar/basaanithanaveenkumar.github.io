@@ -60,10 +60,7 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap
 .resources a:hover { transform: translateY(-3px); box-shadow: 0 7px 18px -9px #8f0a1c66; }
 .resources a.primary { background: var(--red); color: #fff; }
 .resources small { display: block; margin-top: 4px; font: 500 12px var(--font); }
-.phone { margin: 14px 0 0; font: 13px var(--mono); }
-.phone a { color: var(--text-2); }
-.flow-labels { display: flex; justify-content: space-between; gap: 14px; width: calc(100% - 9%); margin: auto 0 0; font: 500 clamp(10px, .93vw, 13px) var(--mono); color: var(--red-deep); }
-.hero-footer { position: relative; display: flex; justify-content: center; width: 100%; padding: 18px 24px 24px; font-size: 13px; font-weight: 600; }
+.hero-footer { position: relative; margin-top: auto; display: flex; justify-content: center; width: 100%; padding: 18px 24px 24px; font-size: 13px; font-weight: 600; }
 .hero-footer a { color: var(--ink); text-decoration: none; }
 .hero-footer button { position: absolute; right: clamp(20px, 4vw, 52px); border: 0; background: none; color: var(--text-2); font: 600 13px var(--font); cursor: pointer; }
 
@@ -110,6 +107,7 @@ section > h3 { margin: 3rem 0 1rem; scroll-margin-top: 80px; }
 .job-meta { margin: 0; color: var(--text-2); font-size: .85rem; }
 .job ul { margin: .75rem 0 0; padding-left: 1.3rem; }
 .job li { margin-bottom: .5rem; }
+.job-group { margin: 1.5rem 0 0; padding-left: .75rem; border-left: 3px solid var(--red); font-size: 1.05rem; }
 
 /* Publications, skills, awards, education */
 .list-plain { list-style: none; margin: 0; padding: 0; }
@@ -160,7 +158,7 @@ footer.site-footer { padding: 2.5rem 1.5rem 3rem; border-top: 1px solid var(--ru
 @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 @media print {
-  .site-header, .hero canvas, .hero-footer, .flow-labels, .skip-link { display: none; }
+  .site-header, .hero canvas, .hero-footer, .skip-link { display: none; }
   .hero { min-height: 0; }
   .wordmark, .wordmark-tail { color: #111; background: none; }
   section, .project { background: none; }
