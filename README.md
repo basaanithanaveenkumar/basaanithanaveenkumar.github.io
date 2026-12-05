@@ -36,14 +36,13 @@ Then visit `http://localhost:8080`.
 
 - `index.html` — main page
 - `assets/styles.css` — layout and theme
-- `assets/js/` — hero neuron animation, training-phase tabs and scroll tracking
+- `assets/js/` — hero flow animation and training-phase tabs
 - `tests/` — run with `node --test`
 
 ```mermaid
 flowchart LR
-  C[entity-config.js] --> N[NeuronNetwork]
-  N --> R[EntityRenderer]
+  C[flow-config.js] --> F[FlowField]
+  F --> R[FlowRenderer]
   M[main.js] --> R
   M --> T[StageTabs]
-  M --> S[PageScroll]
 ```

@@ -3,20 +3,17 @@
   document.getElementById("y").textContent = new Date().getFullYear();
   new StageTabs(document.querySelector(".stage-tabs"), document.querySelectorAll(".phase-card")).mount();
 
-  new PageScroll(document.querySelector(".progress"), document.querySelector(".toc"), document.querySelector(".hero")).mount();
-
-  const canvas = document.getElementById("entity");
+  const canvas = document.getElementById("flow");
   const pause = document.getElementById("pause");
   if (!canvas.getContext("2d")) {
     console.warn("Canvas 2D is unavailable; hero animation disabled.");
     return;
   }
 
-  const renderer = new EntityRenderer(canvas, new NeuronNetwork(ENTITY_CONFIG), ENTITY_CONFIG);
-  // Respect the reduced-motion preference: start paused on a finished still frame.
+  const renderer = new FlowRenderer(canvas, new FlowField(FLOW_CONFIG));
+  // Respect the reduced-motion preference: start paused on a still frame.
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let visible = true;
-  if (paused) renderer.time = 2;
 
   const sync = () => {
     pause.textContent = paused ? "Play" : "Pause";
@@ -26,7 +23,6 @@
   };
 
   pause.addEventListener("click", () => { paused = !paused; sync(); });
-  document.getElementById("replay").addEventListener("click", () => { renderer.replay(); paused = false; sync(); });
   window.addEventListener("resize", () => renderer.resize());
   // Stop drawing once the hero scrolls out of view.
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
