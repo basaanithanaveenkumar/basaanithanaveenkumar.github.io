@@ -36,3 +36,13 @@ Then visit `http://localhost:8080`.
 
 - `index.html` — main page
 - `assets/styles.css` — layout and theme
+- `assets/js/` — hero neuron animation and training-phase tabs
+- `tests/` — run with `node --test`
+
+```mermaid
+flowchart LR
+  C[entity-config.js] --> N[NeuronNetwork]
+  N --> R[EntityRenderer]
+  M[main.js] --> R
+  M --> T[StageTabs]
+```
