@@ -24,7 +24,7 @@
   pause.addEventListener("click", () => { paused = !paused; sync(); });
   window.addEventListener("resize", () => renderer.resize());
   // Stop drawing once the hero scrolls out of view.
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
+  new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; sync(); }).observe(canvas);
 
   renderer.resize();
   sync();

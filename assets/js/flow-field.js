@@ -1,6 +1,6 @@
 /**
- * Particles that travel from a loose source cloud (left) onto a narrower
- * band (right). Works in unit coordinates and never touches the DOM.
+ * Particles that stream across the whole width, entering off the left edge
+ * and leaving off the right edge. Works in unit coordinates and never touches the DOM.
  */
 class FlowField {
   /**
@@ -26,19 +26,14 @@ class FlowField {
 
   /** Position of a particle at `progress`, as {x, y} shares of width and height. */
   position(particle, progress = particle.progress) {
-    const { spread, startHeight, endHeight, targetSpread } = this.config;
-    const source = {
-      x: 0.12 + 0.07 * particle.radius * Math.cos(particle.angle),
-      y: startHeight + spread * particle.radius * Math.sin(particle.angle),
-    };
-    const target = {
-      x: 0.78 + 0.14 * particle.lane,
-      y: endHeight + targetSpread * (particle.lane - 0.5),
-    };
-    const eased = progress * progress * (3 - 2 * progress); // slow start and finish
+    const { spread, startHeight, endHeight, targetSpread, overshoot } = this.config;
+    const entryY = startHeight + spread * particle.radius * Math.sin(particle.angle);
+    const exitY = endHeight + targetSpread * (particle.lane - 0.5);
+    const eased = progress * progress * (3 - 2 * progress); // gentle bend between the two heights
+    // x is linear and runs past both edges, so no dot is ever seen starting or stopping.
     return {
-      x: source.x + (target.x - source.x) * progress,
-      y: source.y + (target.y - source.y) * eased,
+      x: -overshoot + (1 + 2 * overshoot) * progress,
+      y: entryY + (exitY - entryY) * eased,
     };
   }
 }

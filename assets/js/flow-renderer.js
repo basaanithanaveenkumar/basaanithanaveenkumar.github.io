@@ -32,7 +32,7 @@ class FlowRenderer {
 
   #tick(now) {
     // Clamp the gap so a background tab does not cause one huge jump.
-    this.field.step(Math.min((now - this.last) / 1000, 0.05));
+    this.field.step(Math.max(0, Math.min((now - this.last) / 1000, 0.05)));
     this.last = now;
     this.draw();
     this.frame = requestAnimationFrame((next) => this.#tick(next));
@@ -47,12 +47,12 @@ class FlowRenderer {
       if (narrow && i % 2 === 1) return; // half the dots on phones, so they do not clump
       const color = colors[i % colors.length];
       const head = this.field.position(particle);
-      const size = (1.8 + 2.4 * particle.progress) * (narrow ? 0.7 : 1);
+      const size = (1.1 + 1.5 * particle.progress) * (narrow ? 0.7 : 1);
       // Every third dot leaves a comet trail, which shows the direction of flow.
       if (i % 3 === 0) this.#trail(particle, color);
       // Every twelfth dot gets a halo so that bright "signals" stand out.
-      if (i % 12 === 0) this.#dot(head, size * 3.2, color, 0.18);
-      this.#dot(head, size, color, (0.55 + 0.45 * particle.progress) * Math.min(1, (1 - particle.progress) * 8));
+      if (i % 12 === 0) this.#dot(head, size * 3, color, 0.18);
+      this.#dot(head, size, color, 0.6 + 0.4 * particle.progress);
     });
     ctx.globalAlpha = 1;
   }
@@ -70,7 +70,7 @@ class FlowRenderer {
     const ctx = this.context;
     ctx.globalAlpha = 0.4;
     ctx.strokeStyle = color;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
     for (let k = 0; k <= 8; k += 1) {
       const point = this.field.position(particle, Math.max(0, particle.progress - 0.018 * k));
