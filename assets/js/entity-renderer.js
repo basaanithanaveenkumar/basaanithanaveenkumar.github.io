@@ -54,10 +54,11 @@ class EntityRenderer {
 
   draw() {
     const ctx = this.context;
-    const cx = this.width / 2;
-    const cy = this.height * 0.38;
+    const wide = this.width > 900;
+    const cx = this.width * (wide ? 0.68 : 0.5);
+    const cy = this.height * (wide ? 0.42 : 0.28);
     const intro = Math.min(1, 0.35 + this.time / 2); // the entity expands on load and replay
-    const size = Math.min(this.width * 0.46, this.height * 0.36) * intro;
+    const size = Math.min(this.width * (wide ? 0.26 : 0.42), this.height * (wide ? 0.36 : 0.22)) * intro;
 
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, this.width, this.height);

@@ -32,15 +32,20 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="progress" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="#">Naveen<span>kumar</span> B A</a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="#intro">Training</a></li>
+          <li><a href="#summary">Summary</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#publications">Research</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#awards">Awards</a></li>
           <li><a href="#education">Education</a></li>
         </ul>
       </nav>
@@ -56,151 +61,50 @@
       <div class="contact-row">
         <a href="mailto:basaanithanaveenkumar@gmail.com">Email</a>
         <a href="tel:+919704041804">+91-9704041804</a>
-        <a href="https://github.com/basaanithanaveenkumar" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a class="primary" href="https://github.com/basaanithanaveenkumar" rel="noopener noreferrer" target="_blank">GitHub</a>
         <a href="https://www.linkedin.com/in/basaanithanaveenkumar/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
       </div>
-      <div class="motion-row">
-        <button type="button" id="replay">↻ Replay</button>
-        <button type="button" id="pause" aria-pressed="false">Pause</button>
-      </div>
+    </div>
+    <div class="motion-row">
+      <button type="button" id="replay">↻ Replay</button>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
     </div>
   </div>
 
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#summary">Professional summary</a></li>
+      <li><a href="#experience">Work experience</a></li>
+      <li><a href="#publications">Publications and patents</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Personal projects</a></li>
+      <li><a href="#training">Training roadmap</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#education">Education</a></li>
+    </ol>
+  </nav>
+
   <main id="main">
+    <section id="summary" aria-labelledby="summary-heading">
+      <div class="section-head">
+        <h2 id="summary-heading"><span class="step-badge" aria-hidden="true">01</span> Professional summary</h2>
+        <p class="section-sub">How I work — systems, scale, and shipping.</p>
+      </div>
       <div class="summary-box">
         <p><strong>Senior Lead Engineer</strong> with 5.5+ years of experience architecting and developing multi-modality foundation models for <strong>Embodied AI</strong>, <strong>automated driving</strong>, and <strong>robotics</strong>. Proven expertise across 2D/3D perception, behavior learning, end-to-end (E2E) driving stacks, and building <strong>Vision-Language-Action (VLA)</strong> models from first principles. Multi-awarded innovator with patents and publications, recognized for consistent delivery on the <strong>Pareto frontier of accuracy vs. latency</strong>.</p>
       </div>
-
         <div class="stats" aria-label="Career highlights">
           <div class="stat"><strong>5.5+</strong><span>Years building</span></div>
           <div class="stat"><strong>84+</strong><span>Certifications</span></div>
           <div class="stat"><strong>5</strong><span>Patents + paper</span></div>
           <div class="stat"><strong>E2E</strong><span>BEV · VLA · VLM</span></div>
         </div>
-
-    <nav class="toc" aria-label="On this page">
-      <p>On this page</p>
-      <ol>
-        <li><a href="#intro">Three training phases</a></li>
-        <li><a href="#pipeline">Datasets and settings</a></li>
-        <li><a href="#schedule">Step budget</a></li>
-        <li><a href="#llm">LLM data and RL</a></li>
-        <li><a href="#experience">Work experience</a></li>
-        <li><a href="#publications">Publications and patents</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Personal projects</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#education">Education and certifications</a></li>
-      </ol>
-    </nav>
-
-    <section id="intro" aria-labelledby="intro-heading">
-      <div class="section-head">
-        <h2 id="intro-heading"><span class="step-badge" aria-hidden="true">01</span> Hale-VLA: pre-training, mid-training, post-training</h2>
-        <p class="section-sub">A staged training roadmap in <a href="https://github.com/basaanithanaveenkumar/Hale-VLA" rel="noopener noreferrer" target="_blank">Hale-VLA</a>.</p>
-      </div>
-      <div class="phase-grid">
-        <a class="phase-card" href="#pipeline" data-stage="pre">
-          <span class="phase-num">01</span>
-          <h3>Pre-training</h3>
-          <p><strong>Broad priors</strong> from robot teleoperation, egocentric human video, simulation and image–text corpora.</p>
-        </a>
-        <a class="phase-card" href="#pipeline" data-stage="mid">
-          <span class="phase-num">02</span>
-          <h3>Mid-training</h3>
-          <p><strong>Embodied alignment</strong> with spatial, affordance and robot-domain data.</p>
-        </a>
-        <a class="phase-card" href="#pipeline" data-stage="post">
-          <span class="phase-num">03</span>
-          <h3>Post-training</h3>
-          <p><strong>Task fine-tuning</strong> with demonstrations, preference pairs and instruction SFT.</p>
-        </a>
-      </div>
-    </section>
-
-    <section id="pipeline" aria-labelledby="pipeline-heading">
-      <div class="section-head">
-        <h2 id="pipeline-heading"><span class="step-badge" aria-hidden="true">02</span> Datasets and settings per phase</h2>
-        <p class="section-sub">Select a phase. Values come from the roadmap run configs; they are plans, not benchmark results.</p>
-      </div>
-      <div class="stage-tabs" role="tablist" aria-label="Training phase" hidden>
-        <button type="button" role="tab" data-stage="pre">Pre-training</button>
-        <button type="button" role="tab" data-stage="mid">Mid-training</button>
-        <button type="button" role="tab" data-stage="post">Post-training</button>
-      </div>
-        <div class="stage-panel" id="panel-pre">
-          <h3>Phase 1 · Pre-training</h3>
-          <p>Cross-embodiment pretraining to learn visual-motor representations that transfer across robots, viewpoints and task families.</p>
-          <div class="stats"><div class="stat"><strong>200K</strong><span>VLA steps</span></div><div class="stat"><strong>128</strong><span>Batch size</span></div><div class="stat"><strong>1e-4</strong><span>Learning rate</span></div><div class="stat"><strong>Off</strong><span>DiT world model</span></div></div>
-          <h4>Robot teleoperation</h4>
-          <ul class="chips"><li>open-x-embodiment</li><li>bridge-v2</li><li>fractal-rt1</li><li>bc-z</li><li>droid-v1</li><li>libero-pretrain</li><li>openEAI-dataset</li><li>lerobot-community-v3</li><li>robogene</li></ul>
-          <h4>Human video &amp; tactile</h4>
-          <ul class="chips"><li>being-h0</li><li>agibot-world</li><li>h-tac-ttp</li><li>ego4d</li><li>vitra</li><li>egovla</li></ul>
-          <h4>Synthetic &amp; simulation</h4>
-          <ul class="chips"><li>syngrasp-1b</li><li>robocasa</li></ul>
-          <h4>Image–text grounding</h4>
-          <ul class="chips"><li>laion-aesthetics</li><li>cc3m</li><li>cc12m</li><li>datacomp-1b</li><li>wit</li><li>redcaps</li><li>something-something-v2</li></ul>
-          <p class="caption">VLM track: 100K steps, batch 256, learning rate 2e-4, six image–text corpora.</p>
-        </div>
-        <div class="stage-panel" id="panel-mid">
-          <h3>Phase 2 · Mid-training</h3>
-          <p>Embodied alignment: closing the gap between vision-language priors and the (image, instruction, action) control format.</p>
-          <div class="stats"><div class="stat"><strong>50K</strong><span>VLA steps</span></div><div class="stat"><strong>64</strong><span>Batch size</span></div><div class="stat"><strong>5e-5</strong><span>Learning rate</span></div><div class="stat"><strong>4.0</strong><span>Visual loss weight</span></div></div>
-          <h4>Robot domain adaptation</h4>
-          <ul class="chips"><li>droid</li><li>airoa-moma</li><li>eo-data-qa</li><li>eo-data-interleave</li><li>rh20t</li><li>taco-play</li><li>pusht</li><li>aloha-sim</li></ul>
-          <h4>Embodied VLM · spatial &amp; affordance</h4>
-          <ul class="chips"><li>refspatial</li><li>embspatial-bench</li><li>robo2vlm</li><li>robopoint</li><li>vln-r2r</li></ul>
-          <h4>Connector pretraining</h4>
-          <ul class="chips"><li>llava-pretrain-558k</li><li>sharegpt4v-pt</li><li>blip-laion-cc-sbu-558k</li><li>recap-datacomp-1b</li><li>allava-vflan</li></ul>
-          <p class="caption">VLM track: 50K steps, batch 128, learning rate 1e-4. airoa-moma needs a local copy.</p>
-        </div>
-        <div class="stage-panel" id="panel-post">
-          <h3>Phase 3 · Post-training</h3>
-          <p>Task fine-tuning with small demonstration sets and preference data, aimed at success rate on the target robot and task suite.</p>
-          <div class="stats"><div class="stat"><strong>10K</strong><span>VLA steps</span></div><div class="stat"><strong>32</strong><span>Batch size</span></div><div class="stat"><strong>1e-5</strong><span>Learning rate</span></div><div class="stat"><strong>8.0</strong><span>Visual loss weight</span></div></div>
-          <h4>Task demonstrations</h4>
-          <ul class="chips"><li>libero-goal</li><li>libero-spatial</li><li>libero-object</li><li>libero-100</li><li>aloha-bimanual</li><li>metaworld-mt50</li><li>droid-task</li><li>eo-data-task</li><li>airoa-task</li></ul>
-          <h4>Preference, offline RL &amp; interactive · locally collected</h4>
-          <ul class="chips"><li>flowpro-pairs</li><li>apo-interventions</li><li>hindsight-relabeled</li><li>dagger-corrections</li></ul>
-          <h4>Instruction-following SFT</h4>
-          <ul class="chips"><li>llava-instruct-665k</li><li>textvqa</li><li>scienceqa</li><li>chartqa</li><li>infographics-vqa</li><li>seed-bench</li><li>llava-plus</li></ul>
-          <p class="caption">VLM track: 20K steps, batch 64, learning rate 2e-5. Planned VLA evaluation: LIBERO and Meta-World every 1K steps, 50 episodes.</p>
-        </div>
-    </section>
-
-    <section id="schedule" aria-labelledby="schedule-heading">
-      <div class="section-head">
-        <h2 id="schedule-heading"><span class="step-badge" aria-hidden="true">03</span> Step budget narrows with each phase</h2>
-        <p class="section-sub">Configured training steps.</p>
-      </div>
-      <div class="chart-grid">
-        <figure class="chart"><h4>VLA track (steps)</h4><div class="bar-row"><span>Pre</span><div class="bar"><i style="width:100%"></i></div><b>200K</b></div><div class="bar-row"><span>Mid</span><div class="bar"><i style="width:25%"></i></div><b>50K</b></div><div class="bar-row"><span>Post</span><div class="bar"><i style="width:5%"></i></div><b>10K</b></div></figure>
-        <figure class="chart"><h4>VLM track (steps)</h4><div class="bar-row"><span>Pre</span><div class="bar"><i style="width:100%"></i></div><b>100K</b></div><div class="bar-row"><span>Mid</span><div class="bar"><i style="width:50%"></i></div><b>50K</b></div><div class="bar-row"><span>Post</span><div class="bar"><i style="width:20%"></i></div><b>20K</b></div></figure>
-      </div>
-      <p class="caption">Linear scale. Each track has its own scale.</p>
-    </section>
-
-    <section id="llm" aria-labelledby="llm-heading">
-      <div class="section-head">
-        <h2 id="llm-heading"><span class="step-badge" aria-hidden="true">04</span> LLM data stages and RL post-training</h2>
-        <p class="section-sub">Shared building blocks in <a href="https://github.com/basaanithanaveenkumar/HaleBlocks" rel="noopener noreferrer" target="_blank">HaleBlocks</a>.</p>
-      </div>
-      <div class="stats"><div class="stat"><strong>33</strong><span>Registered LLM datasets</span></div><div class="stat"><strong>15</strong><span>Pre-training</span></div><div class="stat"><strong>14</strong><span>SFT</span></div><div class="stat"><strong>4</strong><span>RL / DPO</span></div></div>
-      <div class="bento">
-        <article class="project">
-          <h3>RL fine-tuning in Hale-VLA</h3>
-          <p>REINFORCE, GRPO, DPO and Dreamer-style hooks for policy post-training.</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/basaanithanaveenkumar/vibecoder-posttraining" rel="noopener noreferrer" target="_blank">VibeCoder post-training stack</a></h3>
-          <p>Educational from-scratch reimplementation of an 11-component post-training pipeline: data curation, two-stage SFT, RL with verifiers and self-distillation.</p>
-        </article>
-      </div>
     </section>
 
     <section id="experience" aria-labelledby="exp-heading">
       <div class="section-head">
-        <h2 id="exp-heading"><span class="step-badge" aria-hidden="true">05</span> Work experience</h2>
+        <h2 id="exp-heading"><span class="step-badge" aria-hidden="true">02</span> Work experience</h2>
         <p class="section-sub">Roles, impact, and technical ownership.</p>
       </div>
 
@@ -291,7 +195,7 @@
 
     <section id="publications" aria-labelledby="pub-heading">
       <div class="section-head">
-        <h2 id="pub-heading"><span class="step-badge" aria-hidden="true">06</span> Publications &amp; patents</h2>
+        <h2 id="pub-heading"><span class="step-badge" aria-hidden="true">03</span> Publications &amp; patents</h2>
         <p class="section-sub">Research output and IP.</p>
       </div>
       <ul class="list-plain">
@@ -324,7 +228,7 @@
 
     <section id="skills" aria-labelledby="skills-heading">
       <div class="section-head">
-        <h2 id="skills-heading"><span class="step-badge" aria-hidden="true">07</span> Skills</h2>
+        <h2 id="skills-heading"><span class="step-badge" aria-hidden="true">04</span> Skills</h2>
         <p class="section-sub">Stack across training, deployment, and domain.</p>
       </div>
       <div class="skill-grid">
@@ -361,7 +265,7 @@
 
     <section id="projects" aria-labelledby="proj-heading">
       <div class="section-head">
-        <h2 id="proj-heading"><span class="step-badge" aria-hidden="true">08</span> Personal projects</h2>
+        <h2 id="proj-heading"><span class="step-badge" aria-hidden="true">05</span> Personal projects</h2>
         <p class="section-sub">Robotics &amp; foundation models — built from scratch.</p>
       </div>
 
@@ -369,14 +273,18 @@
         <article class="project featured">
           <h3><a href="https://basaanithanaveenkumar.github.io/HALE-WAM/">HALE-WAM · World-Action Model</a></h3>
           <p>One causal Transformer that reads camera frames, robot state and an instruction, then replies in text, produces a 16-step action chunk (flow matching) and predicts future frames (Diffusion Transformer trained with MeanFlow, 4 sampling steps per frame). The decoder can be swapped for a Mixture of Transformers or a pretrained LLM.</p>
+          <figure>
+            <img src="https://raw.githubusercontent.com/basaanithanaveenkumar/HALE-WAM/main/assets/hale_wam_droid.gif" alt="HALE-WAM predicting on a DROID episode" />
+            <figcaption>Real model output at training step 5,000 of 8,000, overfitting a single DROID episode. An illustration, not a benchmark.</figcaption>
+          </figure>
           <p class="project-links"><a href="https://basaanithanaveenkumar.github.io/HALE-WAM/">Project page</a> · <a href="https://github.com/basaanithanaveenkumar/HALE-WAM" rel="noopener noreferrer" target="_blank">Source code</a></p>
         </article>
         <article class="project">
-          <h3>HALO VLA</h3>
+          <h3><a href="https://github.com/basaanithanaveenkumar/Hale-VLA">Hale-VLA</a></h3>
           <p>Built a Vision-Language-Action model from scratch. Custom 16-layer Transformer decoder with three-stream tokenization (vision, language, robot state) and sparse Mixture-of-Experts (2 shared + 8 routed experts per layer) with dual-output architecture—393M total parameters (~106M active) for single-GPU training. Flow-matching action decoder replaces standard action heads for smoother continuous robot actions.</p>
         </article>
         <article class="project">
-          <h3>HALO VLM</h3>
+          <h3><a href="https://github.com/basaanithanaveenkumar/Halo-VLM">Hale-VLM</a></h3>
           <p>Efficient VLM from scratch: custom ViT + 16-layer Transformer decoder, causal masking, autoregressive text. Sparse MoE (DeepSeek-inspired routing and load balancing). Multi-token prediction (MTP) for ~3× faster inference.</p>
         </article>
         <article class="project">
@@ -388,19 +296,117 @@
           <p>World model via VL-JEPA: predicts masked patches of vision and language entirely in latent space—no pixel/token reconstruction.</p>
         </article>
         <article class="project">
-          <h3>HALO Blocks</h3>
+          <h3><a href="https://github.com/basaanithanaveenkumar/HaleBlocks">HaleBlocks</a></h3>
           <p>Modular library: attention, MLP, and heads as composable blocks with registration API for rapid architecture prototyping.</p>
         </article>
         <article class="project">
           <h3>Agri-Sort grading system</h3>
           <p>Vision algorithms with state memory and 360° real-time perception to sort and grade produce by size, shape, color, weight, and surface quality—400% throughput (700 → 2,800 units/hour).</p>
         </article>
+        <article class="project">
+          <h3><a href="https://github.com/basaanithanaveenkumar/Hale-LLM">Hale-LLM</a></h3>
+          <p>Small, readable decoder-only LLM codebase in PyTorch: dense and DeepSeek-style mixture-of-experts, multi-token prediction and a trained SuperBPE tokenizer.</p>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/basaanithanaveenkumar/Halos-lift">Halos-lift</a></h3>
+          <p>Camera-to-bird's-eye-view lifting in pure PyTorch, including BEVFormer, Lift-Splat and TPVFormer.</p>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/basaanithanaveenkumar/Hale-Token">Hale-Token</a></h3>
+          <p>Rust inference engine for large mixture-of-experts LLMs on Apple Silicon: hot experts stay in memory, the rest stream from SSD.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="training" aria-labelledby="training-heading">
+      <div class="section-head">
+        <h2 id="training-heading"><span class="step-badge" aria-hidden="true">06</span> Pre-training, mid-training and post-training</h2>
+        <p class="section-sub">The staged training roadmap in <a href="https://github.com/basaanithanaveenkumar/Hale-VLA">Hale-VLA</a>. Settings come from run configs; they are plans, not benchmark results.</p>
+      </div>
+      <div class="phase-grid">
+        <a class="phase-card" href="#datasets" data-stage="pre">
+          <span class="phase-num">01</span>
+          <h3>Pre-training</h3>
+          <p><strong>Broad priors</strong> from robot teleoperation, egocentric human video, simulation and image–text corpora.</p>
+        </a>
+        <a class="phase-card" href="#datasets" data-stage="mid">
+          <span class="phase-num">02</span>
+          <h3>Mid-training</h3>
+          <p><strong>Embodied alignment</strong> with spatial, affordance and robot-domain data.</p>
+        </a>
+        <a class="phase-card" href="#datasets" data-stage="post">
+          <span class="phase-num">03</span>
+          <h3>Post-training</h3>
+          <p><strong>Task fine-tuning</strong> with demonstrations, preference pairs and instruction SFT.</p>
+        </a>
+      </div>
+      <h3 id="datasets">Datasets and settings per phase</h3>
+      <div class="stage-tabs" role="tablist" aria-label="Training phase" hidden>
+        <button type="button" role="tab" data-stage="pre">Pre-training</button>
+        <button type="button" role="tab" data-stage="mid">Mid-training</button>
+        <button type="button" role="tab" data-stage="post">Post-training</button>
+      </div>
+        <div class="stage-panel" id="panel-pre">
+          <h3>Phase 1 · Pre-training</h3>
+          <p>Cross-embodiment pretraining to learn visual-motor representations that transfer across robots, viewpoints and task families.</p>
+          <div class="stats"><div class="stat"><strong>200K</strong><span>VLA steps</span></div><div class="stat"><strong>128</strong><span>Batch size</span></div><div class="stat"><strong>1e-4</strong><span>Learning rate</span></div><div class="stat"><strong>Off</strong><span>DiT world model</span></div></div>
+          <h4>Robot teleoperation</h4>
+          <ul class="chips"><li>open-x-embodiment</li><li>bridge-v2</li><li>fractal-rt1</li><li>bc-z</li><li>droid-v1</li><li>libero-pretrain</li><li>openEAI-dataset</li><li>lerobot-community-v3</li><li>robogene</li></ul>
+          <h4>Human video &amp; tactile</h4>
+          <ul class="chips"><li>being-h0</li><li>agibot-world</li><li>h-tac-ttp</li><li>ego4d</li><li>vitra</li><li>egovla</li></ul>
+          <h4>Synthetic &amp; simulation</h4>
+          <ul class="chips"><li>syngrasp-1b</li><li>robocasa</li></ul>
+          <h4>Image–text grounding</h4>
+          <ul class="chips"><li>laion-aesthetics</li><li>cc3m</li><li>cc12m</li><li>datacomp-1b</li><li>wit</li><li>redcaps</li><li>something-something-v2</li></ul>
+          <p class="caption">VLM track: 100K steps, batch 256, learning rate 2e-4, six image–text corpora.</p>
+        </div>
+        <div class="stage-panel" id="panel-mid">
+          <h3>Phase 2 · Mid-training</h3>
+          <p>Embodied alignment: closing the gap between vision-language priors and the (image, instruction, action) control format.</p>
+          <div class="stats"><div class="stat"><strong>50K</strong><span>VLA steps</span></div><div class="stat"><strong>64</strong><span>Batch size</span></div><div class="stat"><strong>5e-5</strong><span>Learning rate</span></div><div class="stat"><strong>4.0</strong><span>Visual loss weight</span></div></div>
+          <h4>Robot domain adaptation</h4>
+          <ul class="chips"><li>droid</li><li>airoa-moma</li><li>eo-data-qa</li><li>eo-data-interleave</li><li>rh20t</li><li>taco-play</li><li>pusht</li><li>aloha-sim</li></ul>
+          <h4>Embodied VLM · spatial &amp; affordance</h4>
+          <ul class="chips"><li>refspatial</li><li>embspatial-bench</li><li>robo2vlm</li><li>robopoint</li><li>vln-r2r</li></ul>
+          <h4>Connector pretraining</h4>
+          <ul class="chips"><li>llava-pretrain-558k</li><li>sharegpt4v-pt</li><li>blip-laion-cc-sbu-558k</li><li>recap-datacomp-1b</li><li>allava-vflan</li></ul>
+          <p class="caption">VLM track: 50K steps, batch 128, learning rate 1e-4. airoa-moma needs a local copy.</p>
+        </div>
+        <div class="stage-panel" id="panel-post">
+          <h3>Phase 3 · Post-training</h3>
+          <p>Task fine-tuning with small demonstration sets and preference data, aimed at success rate on the target robot and task suite.</p>
+          <div class="stats"><div class="stat"><strong>10K</strong><span>VLA steps</span></div><div class="stat"><strong>32</strong><span>Batch size</span></div><div class="stat"><strong>1e-5</strong><span>Learning rate</span></div><div class="stat"><strong>8.0</strong><span>Visual loss weight</span></div></div>
+          <h4>Task demonstrations</h4>
+          <ul class="chips"><li>libero-goal</li><li>libero-spatial</li><li>libero-object</li><li>libero-100</li><li>aloha-bimanual</li><li>metaworld-mt50</li><li>droid-task</li><li>eo-data-task</li><li>airoa-task</li></ul>
+          <h4>Preference, offline RL &amp; interactive · locally collected</h4>
+          <ul class="chips"><li>flowpro-pairs</li><li>apo-interventions</li><li>hindsight-relabeled</li><li>dagger-corrections</li></ul>
+          <h4>Instruction-following SFT</h4>
+          <ul class="chips"><li>llava-instruct-665k</li><li>textvqa</li><li>scienceqa</li><li>chartqa</li><li>infographics-vqa</li><li>seed-bench</li><li>llava-plus</li></ul>
+          <p class="caption">VLM track: 20K steps, batch 64, learning rate 2e-5. Planned VLA evaluation: LIBERO and Meta-World every 1K steps, 50 episodes.</p>
+        </div>
+      <h3>Step budget narrows with each phase</h3>
+      <div class="chart-grid">
+        <figure class="chart"><h4>VLA track (steps)</h4><div class="bar-row"><span>Pre</span><div class="bar"><i style="width:100%"></i></div><b>200K</b></div><div class="bar-row"><span>Mid</span><div class="bar"><i style="width:25%"></i></div><b>50K</b></div><div class="bar-row"><span>Post</span><div class="bar"><i style="width:5%"></i></div><b>10K</b></div></figure>
+        <figure class="chart"><h4>VLM track (steps)</h4><div class="bar-row"><span>Pre</span><div class="bar"><i style="width:100%"></i></div><b>100K</b></div><div class="bar-row"><span>Mid</span><div class="bar"><i style="width:50%"></i></div><b>50K</b></div><div class="bar-row"><span>Post</span><div class="bar"><i style="width:20%"></i></div><b>20K</b></div></figure>
+      </div>
+      <p class="caption">Linear scale. Each track has its own scale.</p>
+      <h3>LLM data stages and RL post-training</h3>
+      <div class="stats"><div class="stat"><strong>33</strong><span>Registered LLM datasets</span></div><div class="stat"><strong>15</strong><span>Pre-training</span></div><div class="stat"><strong>14</strong><span>SFT</span></div><div class="stat"><strong>4</strong><span>RL / DPO</span></div></div>
+      <div class="bento">
+        <article class="project">
+          <h3>RL fine-tuning in Hale-VLA</h3>
+          <p>REINFORCE, GRPO, DPO and Dreamer-style hooks for policy post-training.</p>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/basaanithanaveenkumar/vibecoder-posttraining" rel="noopener noreferrer" target="_blank">VibeCoder post-training stack</a></h3>
+          <p>Educational from-scratch reimplementation of an 11-component post-training pipeline: data curation, two-stage SFT, RL with verifiers and self-distillation.</p>
+        </article>
       </div>
     </section>
 
     <section id="awards" aria-labelledby="awards-heading">
       <div class="section-head">
-        <h2 id="awards-heading"><span class="step-badge" aria-hidden="true">09</span> Awards</h2>
+        <h2 id="awards-heading"><span class="step-badge" aria-hidden="true">07</span> Awards</h2>
         <p class="section-sub">Recognition for impact and IP.</p>
       </div>
       <div class="award-grid">
@@ -412,7 +418,7 @@
 
     <section id="education" aria-labelledby="edu-heading">
       <div class="section-head">
-        <h2 id="edu-heading"><span class="step-badge" aria-hidden="true">10</span> Education &amp; certifications</h2>
+        <h2 id="edu-heading"><span class="step-badge" aria-hidden="true">08</span> Education &amp; certifications</h2>
         <p class="section-sub">Formal training and continuous learning.</p>
       </div>
       <div class="edu-grid">
@@ -435,6 +441,7 @@
   <script src="assets/js/neuron-network.js"></script>
   <script src="assets/js/entity-renderer.js"></script>
   <script src="assets/js/stage-tabs.js"></script>
+  <script src="assets/js/page-scroll.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

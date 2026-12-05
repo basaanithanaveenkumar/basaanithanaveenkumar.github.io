@@ -3,6 +3,8 @@
   document.getElementById("y").textContent = new Date().getFullYear();
   new StageTabs(document.querySelector(".stage-tabs"), document.querySelectorAll(".phase-card")).mount();
 
+  new PageScroll(document.querySelector(".progress"), document.querySelector(".toc"), document.querySelector(".hero")).mount();
+
   const canvas = document.getElementById("entity");
   const pause = document.getElementById("pause");
   if (!canvas.getContext("2d")) {

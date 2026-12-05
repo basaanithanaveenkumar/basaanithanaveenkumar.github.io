@@ -36,7 +36,7 @@ Then visit `http://localhost:8080`.
 
 - `index.html` — main page
 - `assets/styles.css` — layout and theme
-- `assets/js/` — hero neuron animation and training-phase tabs
+- `assets/js/` — hero neuron animation, training-phase tabs and scroll tracking
 - `tests/` — run with `node --test`
 
 ```mermaid
@@ -45,4 +45,5 @@ flowchart LR
   N --> R[EntityRenderer]
   M[main.js] --> R
   M --> T[StageTabs]
+  M --> S[PageScroll]
 ```
